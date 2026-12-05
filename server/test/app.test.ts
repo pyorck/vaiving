@@ -8,6 +8,7 @@ import type { Config } from '../src/config.js';
 const config: Config = {
   isProd: false,
   port: 0,
+  host: '127.0.0.1',
   adminPassword: 'correct-horse-battery',
   sessionSecret: 'test-secret',
   geonamesUsername: 'demo-user',

@@ -8,8 +8,8 @@ export default defineConfig({
   base: '/admin/',
   server: {
     proxy: {
-      '/api': 'http://localhost:3001',
-      '/admin/login': 'http://localhost:3001',
+      '/api': 'http://127.0.0.1:3001',
+      '/admin/login': 'http://127.0.0.1:3001',
     },
   },
   build: { outDir: 'dist' },

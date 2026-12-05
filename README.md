@@ -17,29 +17,30 @@ vaiving/
 ## How we work
 
 1. Changes are made on a branch (e.g. `upgrade`), never directly on `main`.
-2. Check the branch on your PC (see below): `start-vaiving.bat` pulls the latest version and opens it.
+2. Check it on your PC at http://localhost:5173 (see below) before anything is pushed.
 3. When it looks right, merge the pull request on GitHub. Only then does vaiving.com change.
 
 ## Run it on your PC (Windows)
 
-**First time:** double-click `setup-vaiving.bat` (in `tools/windows/`). It:
+**First time:** double-click `setup-vaiving.bat` (in `tools/windows/`, also on your Desktop). It:
 
-- installs Git and Node.js if they are missing (via `winget`)
-- downloads this repo into `Documents\vaiving` on the `upgrade` branch
-- creates your private `.env` file and opens it in Notepad: set `ADMIN_PASSWORD` and `GEONAMES_USERNAME`
-- installs packages and starts everything
+- downloads a **private Node.js 24** into `%LOCALAPPDATA%\vaiving\node`, used only by Vaiving
+  (any older Node.js on your PC is ignored and left alone, no admin rights needed)
+- puts the code in `C:\Users\<you>\vaiving` (not Documents: OneDrive would sync thousands of package files)
+- creates your private `.env` (asks for an admin password, GeoNames username optional)
+- installs packages, adds a **Start Vaiving** icon to your Desktop and starts everything
 
-**Every other time:** double-click `Documents\vaiving\tools\windows\start-vaiving.bat`.
+**Every other time:** double-click **Start Vaiving** on your Desktop.
 
 | What | Address |
 | --- | --- |
 | Public site | http://localhost:5173 |
-| Admin (log in with `ADMIN_PASSWORD`) | http://localhost:5174/admin/ |
+| Admin (log in with your `ADMIN_PASSWORD`) | http://localhost:5174/admin/ |
 | API health | http://localhost:3001/api/health |
 
-To stop, close the black window. To look at another branch: `git checkout <branch>` in that folder, then start again.
+To stop, close the black window. While it runs, any saved change to the code shows up in the browser within a second.
 
-Mac/Linux or by hand: `npm install`, `cp .env.example .env`, fill it in, `npm run dev`.
+Mac/Linux or by hand: Node 22.13+, then `npm install`, `cp .env.example .env`, fill it in, `npm run dev`.
 
 ## Secrets and API keys
 

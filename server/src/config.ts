@@ -17,6 +17,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 export interface Config {
   isProd: boolean;
   port: number;
+  host: string;
   adminPassword: string | undefined;
   sessionSecret: string;
   geonamesUsername: string | undefined;
@@ -39,6 +40,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     isProd,
     port: Number(env.PORT) || 3001,
+    // Locally only this PC can reach the API (also avoids the Windows Firewall pop-up).
+    host: env.HOST || (isProd ? '0.0.0.0' : '127.0.0.1'),
     adminPassword,
     sessionSecret,
     geonamesUsername: env.GEONAMES_USERNAME?.trim() || undefined,
