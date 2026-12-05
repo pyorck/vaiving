@@ -26,9 +26,14 @@ function Ok($text)   { Write-Host "   $text" -ForegroundColor Green }
 Step 'Node.js'
 if (-not (Test-Path (Join-Path $NodeDir 'node.exe'))) {
   Write-Host '   Downloading Node.js 24 for Vaiving (about 30 MB)...'
-  $version = (Invoke-RestMethod 'https://nodejs.org/dist/index.json' |
-              Where-Object { $_.version -like 'v24.*' } | Select-Object -First 1).version
+  # Note: Windows PowerShell 5.1 returns the JSON list as ONE object, so loop over it explicitly.
+  $releases = Invoke-RestMethod 'https://nodejs.org/dist/index.json'
+  $version = $null
+  foreach ($r in $releases) {
+    if ([string]$r.version -match '^v24\.\d+\.\d+$') { $version = [string]$r.version; break }
+  }
   if (-not $version) { throw 'Could not find a Node.js 24 download on nodejs.org.' }
+  Write-Host "   Version: $version"
   $name = "node-$version-win-x64"
   $zip  = Join-Path $env:TEMP "$name.zip"
   $tmp  = Join-Path $env:TEMP "vaiving-$name"
