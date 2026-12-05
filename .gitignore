@@ -1,0 +1,19 @@
+# dependencies & builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# local data
+server/data/*.db
+server/data/*.db-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,21 @@
+{
+  "name": "vaiving",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Vaiving — public landing page (web), private admin (admin) and API (server).",
+  "workspaces": ["web", "admin", "server"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "concurrently -k -n server,web,admin -c yellow,cyan,magenta \"npm:dev -w server\" \"npm:dev -w web\" \"npm:dev -w admin\"",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w web && npm run build -w admin && npm run build -w server",
+    "start": "npm start -w server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "~5.9.3"
+  }
+}
